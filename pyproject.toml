@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-rate-anomaly-circuit"
+version = "0.1.0"
+description = "Sliding-window velocity, error-repeat, and payload-volume anomaly detector that trips a circuit breaker when an agent loops on failing tool calls or exfiltrates spikes"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+tool-rate-anomaly-circuit = "tool_rate_anomaly_circuit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tool_rate_anomaly_circuit*"]
